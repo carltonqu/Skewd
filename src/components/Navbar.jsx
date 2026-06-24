@@ -5,10 +5,9 @@ function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Menu', href: '#menu' },
-    { name: 'About', href: '#about' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: '#home', active: true },
+    { name: 'Franchise', href: '#franchise', active: false },
+    { name: 'Contact us', href: '#contact', active: false },
   ];
 
   return (
@@ -29,12 +28,20 @@ function Navbar() {
         <ul className={`navbar-links ${isMenuOpen ? 'active' : ''}`}>
           {navLinks.map((link) => (
             <li key={link.name}>
-              <a href={link.href} onClick={() => setIsMenuOpen(false)}>
+              <a 
+                href={link.href} 
+                onClick={() => setIsMenuOpen(false)}
+                className={link.active ? 'active' : ''}
+              >
                 {link.name}
               </a>
             </li>
           ))}
         </ul>
+
+        <a href="#franchise" className="navbar-cta">
+          Be a franchisee
+        </a>
       </div>
     </nav>
   );
